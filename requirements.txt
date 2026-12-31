@@ -1,0 +1,8 @@
+py-cord[voice] @ git+https://github.com/Pycord-Development/pycord.git@258ea2559f0355422eaec2c29b55401222fc3b7f
+davey>=0.1.6,<0.2.0
+PyNaCl>=1.6.2,<1.7
+faster-whisper>=1.2.1
+onnxruntime>=1.32.0
+numpy>=2.0.0
+python-dotenv>=1.0.0
+piper-tts>=1.9.3

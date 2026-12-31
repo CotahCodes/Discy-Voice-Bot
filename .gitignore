@@ -1,0 +1,11 @@
+.env
+config.json
+schedule.json
+.venv/
+voices/
+__pycache__/
+*.py[cod]
+*.wav
+AGENTS.md
+.agents/
+output.txt

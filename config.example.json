@@ -1,0 +1,56 @@
+{
+  "bot_name": "Discy",
+  "allowed_user_ids": [
+    0
+  ],
+  "default_person": "alex",
+  "person_aliases": {
+    "alex": [
+      "alex",
+      "al"
+    ]
+  },
+  "wake_phrases": [
+    "hey discy",
+    "discy",
+    "hey disky",
+    "disky"
+  ],
+  "enable_disconnect_voice": true,
+  "disconnect_tts_timeout_seconds": 4.0,
+  "send_text_reply": true,
+  "text_channel_id": 0,
+  "text_channel_name": "general",
+  "tts": {
+    "enabled": true,
+    "engine": "piper",
+    "voices_dir": "voices",
+    "model_path": "",
+    "config_path": "",
+    "speaker": null,
+    "volume": 1.0,
+    "length_scale": 1.0,
+    "noise_scale": 0.667,
+    "noise_w_scale": 0.8,
+    "sentence_silence": 0.25,
+    "no_normalize": false,
+    "post_speech_cooldown_seconds": 0.8
+  },
+  "whisper": {
+    "model_size": "base.en",
+    "compute_type": "int8",
+    "cpu_threads": 2,
+    "language": "en",
+    "initial_prompt": "Hey Discy, what is the schedule today?"
+  },
+  "vad": {
+    "rms_threshold": 0.015,
+    "pre_roll_seconds": 0.3,
+    "silence_seconds": 0.85,
+    "min_speech_seconds": 0.55,
+    "max_speech_seconds": 8.0,
+    "queue_size": 3
+  },
+  "dave_handshake_delay_seconds": 1.5,
+  "debug_transcripts": true
+}
