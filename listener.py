@@ -18,7 +18,11 @@ FRAME_SECONDS = 0.02  # Discord sends ~20ms voice frames
 
 
 def normalize_text(text: str) -> str:
-    cleaned = re.sub(r"[^a-z0-9\s]", "", text.lower())
+    if not text:
+        return ""
+    lowered = text.lower()
+    lowered = re.sub(r"['\u2018\u2019\u02bc]", "", lowered)
+    cleaned = re.sub(r"[^a-z0-9\s]", " ", lowered)
     return " ".join(cleaned.split())
 
 

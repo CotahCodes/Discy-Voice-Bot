@@ -2,7 +2,7 @@
 
 **Discy** (pronounced *"disk-ee"*) is a local, privacy-first voice-activated Discord assistant framework built for Windows using **py-cord (DAVE E2EE voice)**, **faster-whisper** speech-to-text, and **Piper** offline text-to-speech.
 
-Everything runs on your own PC with no paid speech APIs required. Work schedule lookup is included out of the box as a working example module, and you can swap in or plug in your own spoken commands inside `commands.py`.
+Everything runs on your own PC with no paid speech APIs required. Work schedule lookup is included out of the box, and you can drop optional `.py` add-on modules into `features/` (or register handlers via `CommandRouter.register_handler()`).
 
 ## How It Works
 
@@ -25,7 +25,8 @@ Want to make Discy your own? Here is where every setting lives:
 | Whisper recognition hint | `config.json` -> `"whisper.initial_prompt"` (helps Whisper spell your wake word and common questions) |
 | Voice model & speaking style | `voices\` folder (`.onnx` + `.onnx.json`) and `config.json` -> `"tts"` (`length_scale`, `noise_scale`, `noise_w_scale`, `sentence_silence`, `volume`) |
 | Who can trigger voice commands | `config.json` -> `"allowed_user_ids"`, or `/allowuser` and `/removeuser` in Discord |
-| Custom spoken commands | `commands.py` -> add a `_handle_<name>` method returning `CommandResult` and register it in `CommandRouter._handlers` |
+| Custom spoken commands | `features/` add-on (recommended) or `commands.py` -> `CommandRouter.register_handler(fn, priority=50)` returning `CommandResult` |
+| Drop-in feature add-ons | Place a `.py` module in `features/` (see [features/README.md](features/README.md)) and restart with `start_bot.bat` |
 | Example schedule data & default person | `schedule.json` (or `/setschedule`), plus `config.json` -> `"default_person"` and `"person_aliases"` |
 | Voice disconnect toggle & timeout | `config.json` -> `"enable_disconnect_voice"` and `"disconnect_tts_timeout_seconds"` (see [features/disconnect.md](features/disconnect.md)) |
 
@@ -152,16 +153,23 @@ Join a voice channel with an allowlisted account — Discy auto-joins, waits bri
 | `/removeuser <member>` | Admins (`Manage Server`) | Removes a server member from the voice allowlist immediately. |
 | `/listusers` | Admins (`Manage Server`) | Lists everyone currently authorized to trigger voice commands. |
 | `/testcommand <phrase> [speak]` | Authorized users / Admins | Tests how Discy parses a phrase and previews its reply/action without needing a wake word (and without disconnecting voice). |
+| `/features` | Authorized users / Admins | Lists loaded `features/*.py` add-on modules (or `None installed.`). |
 
 ---
 
 ## Feature Modules
 
-Core setup steps above stay stable across releases. Optional or newly added capabilities live in standalone guides under `features/`:
+Core setup steps above stay stable across releases. Drop-in `.py` add-ons live in `features/` (see [features/README.md](features/README.md) and [features/_template.py](features/_template.py)) and auto-load on startup:
 
 | Module | Guide | Default | Extra Permissions |
 | --- | --- | --- | --- |
 | Voice & Slash Disconnect | [features/disconnect.md](features/disconnect.md) | Enabled (`enable_disconnect_voice: true`) | None beyond core `Connect` / `Speak` |
+
+---
+
+## Graceful Shutdown
+
+When you press `Ctrl+C` or close the bot console window on Windows, Discy stops recording/playback, runs any registered feature shutdown hooks, and disconnects from active voice channels cleanly before exiting so the bot does not linger in voice.
 
 ---
 

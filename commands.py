@@ -4,9 +4,9 @@ Quick Customization Points:
 - Edit DISCONNECT_PHRASES and DISCONNECT_NEGATIONS below to change which spoken
   commands make the bot leave voice (or disable them with "enable_disconnect_voice": false
   in config.json).
-- To add your own voice command, write a new _handle_<name>(self, user_id, command_text, config)
-  method inside CommandRouter returning CommandResult(reply="...", action=None) or None,
-  and add it to self._handlers in CommandRouter.__init__.
+- To add your own voice command, drop a .py module into features/ or register
+  a handler with CommandRouter.register_handler(fn, priority=50) returning
+  CommandResult(reply="...", action=None, payload=None) or None.
 """
 
 from dataclasses import dataclass
@@ -58,6 +58,7 @@ _DISCONNECT_PATTERN = re.compile(
 class CommandResult:
     reply: str | None = None
     action: str | None = None
+    payload: dict | None = None
 
 
 def is_disconnect_command(command_text: str) -> bool:
@@ -415,8 +416,8 @@ def parse_schedule_text(
 class CommandRouter:
     """Text-in -> CommandResult router for Discy's voice commands.
 
-    To add a future command, write a small _handle_* method returning
-    CommandResult | None and append it to self._handlers below.
+    Handlers run in ascending priority order (lower numbers run first).
+    Built-in handlers register at priority=10 (disconnect) and priority=100 (schedule).
     """
 
     def __init__(
@@ -426,10 +427,21 @@ class CommandRouter:
     ):
         self.get_config = get_config
         self.schedule_path = schedule_path
-        self._handlers = [
-            self._handle_disconnect,
-            self._handle_schedule_query,
-        ]
+        self._handler_seq = 0
+        self._registered_handlers: list[tuple[int, int, Callable]] = []
+        self._handlers: list[Callable] = []
+        self.register_handler(self._handle_disconnect, priority=10)
+        self.register_handler(self._handle_schedule_query, priority=100)
+
+    def register_handler(
+        self,
+        fn: Callable[[int, str, dict], CommandResult | None],
+        priority: int = 50,
+    ) -> None:
+        self._handler_seq += 1
+        self._registered_handlers.append((int(priority), self._handler_seq, fn))
+        self._registered_handlers.sort(key=lambda item: (item[0], item[1]))
+        self._handlers = [item[2] for item in self._registered_handlers]
 
     def strip_wake_phrase(self, norm_text: str, wake_phrases: list[str]) -> str:
         sorted_phrases = sorted(
