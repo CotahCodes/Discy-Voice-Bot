@@ -164,6 +164,20 @@ Core setup steps above stay stable across releases. Drop-in `.py` add-ons live i
 | Module | Guide | Default | Extra Permissions |
 | --- | --- | --- | --- |
 | Voice & Slash Disconnect | [features/disconnect.md](features/disconnect.md) | Enabled (`enable_disconnect_voice: true`) | None beyond core `Connect` / `Speak` |
+| Voice-Activated Moderation (`v1.1.0`) | [features/moderation.md](features/moderation.md) / [features/moderation.py](features/moderation.py) | **Optional / Off by Default** (`moderation_enabled: false`) | `Mute Members`, `Deafen Members`, `Move Members` (role above targets) |
+
+### Optional Features / Add-Ons
+
+- **Voice-Activated Moderation (`v1.1.0`) — Optional / Off by Default:** Drop-in moderator-only voice actions (`mute`, `unmute`, `deafen`, `undeafen`, `disconnect`, `move`) using strict registered nicknames, per-moderator cooldowns, and custom phrase templates. Requires `Mute Members`, `Deafen Members`, and `Move Members` permissions with the bot's role above moderated members. See [features/moderation.md](features/moderation.md) for setup.
+
+<details>
+<summary>Moderation add-on files &amp; quick start (10 admin slash commands)</summary>
+
+- **Module file:** [features/moderation.py](features/moderation.py) (drop into `features/` with zero core edits; remove or prefix with `_` to uninstall).
+- **Enable & configure:** Run `/moderation enabled:True`, `/addmod <member>`, and `/setmodnick <member> <nickname> [aliases]`, then preview safely with `/testcommand`.
+- **Slash commands added:** `/addmod`, `/removemod`, `/listmods`, `/moderation`, `/setmodnick`, `/removemodnick`, `/listmodnicks`, `/addmodcmd`, `/removemodcmd`, `/listmodcmds`.
+
+</details>
 
 ---
 
