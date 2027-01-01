@@ -209,13 +209,19 @@ When you press `Ctrl+C` or close the bot console window on Windows, Discy stops 
 
 ## Roadmap Ideas
 
-Planned standalone optional improvements for future updates (not yet implemented — each is designed to stay modular or opt-in so you only use what you want):
+Planned standalone improvements for future updates (not yet implemented). All custom feature add-ons are **optional**, do **not** come stock in the base model, and will live only in a dedicated [Optional Features / Add-Ons](#optional-features--add-ons) section where you can pick and choose only what you want:
 
 ### 1. Optional Selectable Voices
 
 Offer a few curated optional voices directly in the repository so you can pick a custom voice easily without having to find and download voice files yourself.
 
-- *Technical note:* Keeps `en_US-lessac-medium` working out of the box while allowing straightforward switching via `voices\` and `config.json` (`"tts"` -> `"model_path"`), respecting each voice's `MODEL_CARD` license.
+<details>
+<summary>Technical details: optional voice assets &amp; selection config</summary>
+
+- **Optional voice assets (non-code):** Adds a small curated set of ready-to-pick voice models alongside the default `en_US-lessac-medium` starter voice, rather than a feature add-on module.
+- **Config & licensing:** Keeps automatic `voices\` detection working out of the box while allowing straightforward switching via `voices\` and `config.json` (`"tts"` -> `"model_path"`), respecting each voice's `MODEL_CARD` license.
+
+</details>
 
 ### 2. Moderation Follow-Ups
 
@@ -231,15 +237,27 @@ Core voice moderation shipped in `v1.1.0` as an optional add-on (`features/moder
 
 ### 3. Voice-Controlled Music
 
-Add standalone voice-controlled music playback (play, pause, skip, stop) directly in your voice channel as a self-contained add-on module you can turn on only if wanted.
+An **optional custom add-on** (not included stock in the base model) for voice-controlled music playback (play, pause, skip, stop) directly in your voice channel. It belongs solely in the optional add-on features section so the base bot stays lightweight.
 
-- *Technical note:* Built as an isolated, toggleable `features/` module for FFmpeg audio playback so core voice features stay lightweight.
+<details>
+<summary>Technical details: standalone add-on scope &amp; playback path</summary>
+
+- **Add-on only (non-stock):** Distributed strictly as a toggleable, drop-in `features/` module under [Optional Features / Add-Ons](#optional-features--add-ons) rather than baked into the base build.
+- **Audio playback path:** Built around self-contained FFmpeg audio playback so core voice commands and dependencies stay lean if you leave this module uninstalled.
+
+</details>
 
 ### 4. Simplified Build & Easy Setup Overhaul
 
-Make the project layout smaller and more straightforward, with an easier automated setup flow so new users can get Discy running with fewer manual steps.
+Make the base project layout smaller and more straightforward, with an easier automated setup flow so new users can get Discy running with fewer manual steps.
 
-- *Technical note:* Streamlines folders/scripts and automates `.venv` creation, dependency installation, starter voice setup, and template config generation while preserving Python 3.12 isolation and keeping `.env`, `config.json`, and `schedule.json` strictly local.
+<details>
+<summary>Technical details: base setup &amp; layout overhaul</summary>
+
+- **Base layout & setup overhaul:** Updates the core repository layout and setup flow itself (not a drop-in add-on module), consolidating helper scripts and automating `.venv` creation, dependency installation, starter voice setup, and template config generation.
+- **Isolation & privacy preserved:** Keeps Python 3.12 `.venv` isolation intact and keeps `.env`, `config.json`, and `schedule.json` strictly local.
+
+</details>
 
 ### 5. Per-Feature Response Channel Routing
 
@@ -248,7 +266,7 @@ Let you route replies from specific features to chosen text channels — for exa
 <details>
 <summary>Technical details: per-response channel routing &amp; fallback behavior</summary>
 
-- **Per-response mapping:** Configure reply channel targets per feature/response type in `config.json` instead of routing every text reply to one channel.
+- **Reply routing configuration:** Handles per-response channel routing in `config.json` (by feature or response type) instead of sending every text reply to one global channel.
 - **Safe defaults & fallback:** Defaults to a single channel out of the box and falls back cleanly to the default text channel or voice channel text chat if a routed channel is unset or lacks `Send Messages` permission.
 
 </details>
