@@ -209,8 +209,46 @@ When you press `Ctrl+C` or close the bot console window on Windows, Discy stops 
 
 ## Roadmap Ideas
 
-Planned / exploratory ideas for future modular guides (not yet implemented):
+Planned standalone optional improvements for future updates (not yet implemented — each is designed to stay modular or opt-in so you only use what you want):
 
-- **Optional voice filters:** Deeper/metallic post-processing filter option in `tts.py` (or optional external TTS server in a separate `.venv`).
-- **Moderator-gated voice moderation:** Separate admin/moderator allowlist for spoken mute/deafen/disconnect moderation with confirmation guardrails.
-- **Modular audio playback:** Local/self-hosted audio playback directly inside Discy. Note that Discord does **not** allow bots to execute another bot's slash commands (interactions are human-client-only), and most third-party music bots ignore messages from other bots — so built-in playback or a custom companion IPC webhook is the reliable path.
+### 1. Optional Selectable Voices
+
+Offer a few curated optional voices directly in the repository so you can pick a custom voice easily without having to find and download voice files yourself.
+
+- *Technical note:* Keeps `en_US-lessac-medium` working out of the box while allowing straightforward switching via `voices\` and `config.json` (`"tts"` -> `"model_path"`), respecting each voice's `MODEL_CARD` license.
+
+### 2. Moderation Follow-Ups
+
+Core voice moderation shipped in `v1.1.0` as an optional add-on (`features/moderation.py`). Planned follow-ups improve how reliably spoken commands match targets and add an optional confirmation prompt before taking action.
+
+<details>
+<summary>Technical details: recognition clarity &amp; opt-in confirmation prompt</summary>
+
+- **Recognition clarity / fuzzy matching:** Improve tolerance for slight speech-to-text variations on registered nicknames and command phrases while keeping strict safety guards against accidental matches.
+- **Stock confirmation prompt (off by default):** Add a customizable confirmation-prompt option defaulted **OFF (`false`)** that server admins can enable and configure via Discord slash commands if wanted.
+
+</details>
+
+### 3. Voice-Controlled Music
+
+Add standalone voice-controlled music playback (play, pause, skip, stop) directly in your voice channel as a self-contained add-on module you can turn on only if wanted.
+
+- *Technical note:* Built as an isolated, toggleable `features/` module for FFmpeg audio playback so core voice features stay lightweight.
+
+### 4. Simplified Build & Easy Setup Overhaul
+
+Make the project layout smaller and more straightforward, with an easier automated setup flow so new users can get Discy running with fewer manual steps.
+
+- *Technical note:* Streamlines folders/scripts and automates `.venv` creation, dependency installation, starter voice setup, and template config generation while preserving Python 3.12 isolation and keeping `.env`, `config.json`, and `schedule.json` strictly local.
+
+### 5. Per-Feature Response Channel Routing
+
+Let you route replies from specific features to chosen text channels — for example, sending schedule answers to a `general` channel while keeping disconnect or moderation replies in a dedicated bot channel.
+
+<details>
+<summary>Technical details: per-response channel routing &amp; fallback behavior</summary>
+
+- **Per-response mapping:** Configure reply channel targets per feature/response type in `config.json` instead of routing every text reply to one channel.
+- **Safe defaults & fallback:** Defaults to a single channel out of the box and falls back cleanly to the default text channel or voice channel text chat if a routed channel is unset or lacks `Send Messages` permission.
+
+</details>
